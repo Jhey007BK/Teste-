@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Romântico</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #ffe6e6;
+        color: #333;
+        text-align: center;
+        padding: 50px;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: #ff4d4d;
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    .footer {
+        margin-top: 50px;
+        font-size: 14px;
+        color: #999;
+    }
+
+    /* Botão estilizado */
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        background-color: #ff4d4d;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    /* Animação de partículas */
+    .particle {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        pointer-events: none;
+        font-size: 20px;
+        animation: float 1s linear forwards;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-200px) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+<h1>Olá, meu amor!</h1>
+<p>Esse site é só para te lembrar o quanto você é especial para mim.</p>
+<p>Espero que ele te faça sorrir sempre que visitar.</p>
+
+<button onclick="soltarAmor(event)">Clique aqui 💖✨</button>
+
+<div class="footer">
+    Feito com carinho 💖
+</div>
+
+<script>
+function soltarAmor(e) {
+    const emojis = ['💖','✨','⭐','🌟','💫'];
+    for(let i=0; i<20; i++) {
+        const span = document.createElement('span');
+        span.classList.add('particle');
+        span.style.left = (e.clientX + Math.random()*100 - 50) + 'px';
+        span.style.top = (e.clientY + Math.random()*100 - 50) + 'px';
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        document.body.appendChild(span);
+
+        setTimeout(() => {
+            span.remove();
+        }, 1000 + Math.random()*500);
+    }
+}
+</script>
+</body>
+</html>
